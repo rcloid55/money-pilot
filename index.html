@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Money Pilot</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="メインナビゲーション">
+        <div class="brand">
+          <div class="brand-mark">MP</div>
+          <div>
+            <p class="brand-name">Money Pilot</p>
+            <p class="brand-sub">15日締めの収支管理</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" id="navTabs">
+          <button class="nav-tab active" data-view="dashboard" type="button">
+            <span class="icon" aria-hidden="true">⌂</span>
+            ホーム
+          </button>
+          <button class="nav-tab" data-view="transactions" type="button">
+            <span class="icon" aria-hidden="true">＋</span>
+            入力
+          </button>
+          <button class="nav-tab" data-view="fixed" type="button">
+            <span class="icon" aria-hidden="true">◎</span>
+            固定費
+          </button>
+          <button class="nav-tab" data-view="subscriptions" type="button">
+            <span class="icon" aria-hidden="true">↻</span>
+            サブスク
+          </button>
+          <button class="nav-tab" data-view="debts" type="button">
+            <span class="icon" aria-hidden="true">¥</span>
+            リボ・借入
+          </button>
+          <button class="nav-tab" data-view="reports" type="button">
+            <span class="icon" aria-hidden="true">▥</span>
+            レポート
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="eyebrow">締めサイクル</p>
+          <strong>毎月15日締め</strong>
+          <span id="periodText">--</span>
+        </div>
+
+        <div class="sidebar-card cloud-card" id="cloudPanel">
+          <p class="eyebrow">Cloud Sync</p>
+          <strong>ローカル保存</strong>
+          <span>Supabase未設定</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">個人用コックピット</p>
+            <h1 id="viewTitle">ホーム</h1>
+          </div>
+          <div class="month-control" aria-label="月度選択">
+            <button class="icon-button" id="prevMonth" type="button" title="前月度">‹</button>
+            <button class="month-pill" id="currentMonth" type="button"></button>
+            <button class="icon-button" id="nextMonth" type="button" title="翌月度">›</button>
+          </div>
+        </header>
+
+        <section id="appView" class="view"></section>
+      </main>
+    </div>
+
+    <template id="transactionFormTemplate">
+      <form class="entry-form" id="transactionForm">
+        <div class="segmented" role="group" aria-label="取引種別">
+          <label><input type="radio" name="type" value="expense" checked />支出</label>
+          <label><input type="radio" name="type" value="income" />収入</label>
+          <label><input type="radio" name="type" value="debt_payment" />返済</label>
+        </div>
+        <label>
+          金額
+          <input name="amount" inputmode="numeric" min="1" required type="number" placeholder="例: 1200" />
+        </label>
+        <label>
+          日付
+          <input name="date" required type="date" />
+        </label>
+        <label>
+          カテゴリ
+          <select name="category"></select>
+        </label>
+        <label>
+          支払元
+          <select name="account"></select>
+        </label>
+        <label class="full">
+          メモ
+          <input name="note" type="text" placeholder="例: ランチ、電気代、臨時収入" />
+        </label>
+        <button class="primary-button" type="submit">登録</button>
+      </form>
+    </template>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
